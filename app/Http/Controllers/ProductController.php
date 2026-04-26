@@ -4,24 +4,26 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\GetProductsRequest;
 use App\Http\Resources\ProductResource;
-use App\Http\Services\ProductService;
-use Illuminate\Http\JsonResponse;
+use App\Models\Product;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ProductController extends Controller
 {
     /**
-     * Display a listing of the products.
+     * @param GetProductsRequest $request
+     * 
+     * @return AnonymousResourceCollection
      */
-    public function index(GetProductsRequest $request): JsonResponse
+    public function index(GetProductsRequest $request): AnonymousResourceCollection
     {
         $validated = $request->validated();
-
-        $products = (new ProductService())
+        
+        $products = Product::query()
+            ->with('category')
             ->filter($validated)
             ->sort($validated['sort'] ?? 'newest')
-            ->getQuery()
             ->paginate(10);
 
-        return response()->json(ProductResource::collection($products));
+        return ProductResource::collection($products);
     }
 }

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->float('rating')->default(0.0)->index();
             $table->timestamps();
             $table->unique(['name', 'category_id']);
+            $table->index('created_at');
         });
     }
 
