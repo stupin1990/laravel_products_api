@@ -7,5 +7,5 @@ Route::get('/', function () {
 });
 
 Route::prefix('api')->group(function () {
-    Route::get('/products', [\App\Http\Controllers\Api\ProductController::class, 'index']);
+    Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index']);
 });
